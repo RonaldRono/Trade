@@ -259,6 +259,141 @@ const userLicenses = [
 const contactMessages = [];
 
 /* ========================================================
+   WELCOME PAGE
+======================================================== */
+
+const welcomePage = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to my Site</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 4.5rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      z-index: 2;
+      padding: 0 16px;
+    }
+    p { margin-top: 12px; color: #94a3b8; z-index: 2; padding: 0 16px; }
+    button {
+      margin-top: 28px;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, #f97316, #ef4444);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 0 24px rgba(249, 115, 22, 0.5);
+      transition: transform 0.15s;
+    }
+    button:hover { transform: scale(1.06); }
+    button:active { transform: scale(0.96); }
+    .pad {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, #334155 0 40px, #475569 40px 80px);
+      z-index: 1;
+    }
+    .rocket {
+      position: fixed;
+      bottom: 10px;
+      font-size: 2.6rem;
+      z-index: 1;
+      animation: launch var(--dur) ease-in forwards;
+    }
+    .rocket::after {
+      content: "🔥";
+      position: absolute;
+      left: 50%;
+      top: 85%;
+      transform: translateX(-50%) rotate(180deg);
+      font-size: 1.4rem;
+      animation: flicker 0.1s infinite alternate;
+    }
+    @keyframes launch {
+      0%   { transform: translateY(0) rotate(-45deg); }
+      15%  { transform: translateY(-4px) rotate(-45deg); }
+      100% { transform: translateY(-115vh) rotate(-45deg); }
+    }
+    @keyframes flicker {
+      from { opacity: 0.6; }
+      to   { opacity: 1; }
+    }
+    .star {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to my Site 🚀</h1>
+  <p>Treads Trading Backend API is online.</p>
+  <button id="launch">Launch Rockets</button>
+  <div class="pad"></div>
+
+  <script>
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      document.body.appendChild(s);
+    }
+
+    function launchRocket() {
+      const r = document.createElement('div');
+      r.className = 'rocket';
+      r.textContent = '🚀';
+      r.style.left = 5 + Math.random() * 90 + 'vw';
+      const dur = 2 + Math.random() * 2;
+      r.style.setProperty('--dur', dur + 's');
+      document.body.appendChild(r);
+      setTimeout(() => r.remove(), dur * 1000 + 100);
+    }
+
+    function salvo() {
+      for (let i = 0; i < 8; i++) setTimeout(launchRocket, i * 120);
+    }
+
+    document.getElementById('launch').addEventListener('click', salvo);
+    setInterval(launchRocket, 900);
+    salvo();
+  </script>
+</body>
+</html>`;
+
+app.get('/', (req, res) => {
+  res.type('html').send(welcomePage);
+});
+
+/* ========================================================
    API ROUTES
 ======================================================== */
 
